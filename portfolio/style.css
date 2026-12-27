@@ -12,13 +12,13 @@ body {
 #box {
   width: 75%;
   height: 2.5%;
-  background: #a6a6ae;
+  background: #cdd2e0;
   text-align: center;
   display: flex;
   justify-content: center;
   padding-top: 1.25vh;
   padding-bottom: 1.25vh;
-  color: #f4ede5;
+  color: #838fb2;
   font-weight: 800;
   letter-spacing: 0.6vh;
   font-size: 2vh;
@@ -79,7 +79,7 @@ a:hover::before {
   padding: 3vh;
   word-wrap: break-word;
   text-size-adjust: none;
-  color: #5a637a;
+  color: #838fb2;
   background-color: #f4ede5;
   box-sizing: border-box;
 }
@@ -93,7 +93,7 @@ a:hover::before {
   width: 24%;
   height: 100vh;
   padding: 1vh;
-  background-color: #5a637a;
+  background-color: #838fb2;
   align-items: center;
   justify-content: center;
   display: flex;
@@ -298,7 +298,7 @@ li:last-child {
   position: fixed;
   top: 0;
   left: 0;
-  background-color: #5a637a;
+  background-color: #838fb2;
   display: flex;
   justify-content: center;
   align-items: center;
