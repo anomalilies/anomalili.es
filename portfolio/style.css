@@ -180,14 +180,15 @@ button:focus-visible {
 
 /* ---------- Loading screen ---------- */
 
+/* Only the letters are pinned, and nothing touches the screen edges: Safari on iPhone
+   colours the strip behind its address bar to match anything pinned there */
 #loading {
   position: fixed;
-  inset: 0;
+  top: 50%;
+  left: 50%;
   z-index: 3;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: #cdd2e0;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
   transition: opacity 0.5s, visibility 0.5s;
 }
 
@@ -196,7 +197,20 @@ button:focus-visible {
   visibility: hidden;
 }
 
+/* The page itself is see-through until everything is ready, then fades in */
+#loading ~ header,
+#loading ~ main {
+  transition: opacity 0.5s;
+}
+
+#loading:not(.done) ~ header,
+#loading:not(.done) ~ main {
+  opacity: 0;
+  pointer-events: none;
+}
+
 #loading svg {
+  display: block;
   width: min(80vw, max(280px, 40.5vw));
   overflow: visible;
   fill: #fff;
