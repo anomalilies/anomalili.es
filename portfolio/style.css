@@ -73,18 +73,20 @@ main {
   padding: calc(var(--gap) * 2);
 }
 
+/* Each box is the shape of its image (--w and --h are the image's size in pixels).
+   Images fill a row until it's about --row tall, then the row stretches to fit exactly. */
 #gallery {
-  display: grid;
-  grid-template-columns: 407fr 155fr 405fr;
-  grid-auto-rows: 24.44vw;
+  --row: 24.44vw;
+  display: flex;
+  flex-wrap: wrap;
   gap: var(--gap);
   list-style: none;
 }
 
-/* Wide then narrow, then narrow then wide */
-#gallery li:nth-child(4n + 1),
-#gallery li:nth-child(4n) {
-  grid-column: span 2;
+#gallery li {
+  --ratio: calc(var(--w) / var(--h));
+  flex: var(--ratio) 1 calc(var(--ratio) * var(--row) * 0.8);
+  aspect-ratio: var(--ratio);
 }
 
 #gallery button {
@@ -141,8 +143,8 @@ button:focus-visible {
   }
 
   #gallery {
+    --row: 36vw;
     gap: 24px;
-    grid-auto-rows: 36vw;
   }
 }
 
@@ -153,7 +155,6 @@ button:focus-visible {
   }
 
   #gallery li {
-    aspect-ratio: 386 / 249;
     margin-bottom: 24px;
   }
 
