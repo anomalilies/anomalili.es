@@ -98,6 +98,8 @@
       var modalImg = document.getElementById("myImage");
       var captionText = document.getElementById("caption");
       var current = 0;
+      // Phones, upright or sideways, open the image in a new tab instead of the viewer
+      var phone = window.matchMedia("(max-width: 600px), (max-height: 500px) and (pointer: coarse)");
 
       // Shows an image in the viewer. Goes back to the first after the last, and the other way round
       function show(i) {
@@ -112,7 +114,8 @@
 
       Array.from(images).forEach(function (img, i) {
         img.parentElement.onclick = function () {
-          show(i);
+          if (phone.matches) window.open(img.src);
+          else show(i);
         };
       });
 
