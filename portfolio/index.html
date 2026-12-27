@@ -14,8 +14,9 @@
     <meta name="theme-color" content="#cdd2e0" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Raleway:wght@500&display=swap" />
-    <link rel="stylesheet" href="./style.css?v=12" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Raleway:wght@500&display=swap" media="print" onload="this.media='all'" />
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Raleway:wght@500&display=swap" /></noscript>
+    <link rel="stylesheet" href="./style.css?v=13" />
     <noscript><style>#loading{display:none}header,main{opacity:1!important;pointer-events:auto!important}</style></noscript>
   </head>
   <body>
@@ -68,15 +69,29 @@
           setTimeout(done, ms);
         });
       }
+      // The bounce starts when the page is first on screen, not when it starts loading:
+      // Safari can load a page in the background before it's opened
+      var bounced = new Promise(function (done) {
+        function start() {
+          if (document.visibilityState !== "visible") return;
+          document.removeEventListener("visibilitychange", start);
+          requestAnimationFrame(function () {
+            loading.classList.add("go");
+            setTimeout(done, MIN_LOADING);
+          });
+        }
+        document.addEventListener("visibilitychange", start);
+        start();
+      });
       window.addEventListener("load", function () {
         // Downloaded isn't the same as drawn: phones unpack images afterwards, so wait for that too
         var ready = Array.from(document.querySelectorAll("#gallery img")).map(function (img) {
           return img.decode().catch(function () {}); // a broken image shouldn't hold up the page
         });
-        ready.push(document.fonts.ready);
+        ready.push(document.fonts.load("500 16px Raleway").catch(function () {}));
         Promise.all([
           Promise.race([Promise.all(ready), wait(8000)]), // in case a phone gets stuck unpacking
-          wait(Math.max(0, MIN_LOADING - performance.now())),
+          bounced,
         ]).then(function () {
           loading.classList.add("done");
         });

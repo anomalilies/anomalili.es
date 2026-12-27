@@ -218,7 +218,7 @@ button:focus-visible {
 }
 
 /* The same bounce as "now printing" on the dress-up booth */
-#loading path {
+#loading.go path {
   animation: bounce 1.5s ease-in-out infinite;
   animation-delay: calc(var(--n) * 0.09s);
 }
@@ -348,7 +348,7 @@ button:focus-visible {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  #loading path,
+  #loading.go path,
   .modal-content,
   #caption {
     animation: none;
