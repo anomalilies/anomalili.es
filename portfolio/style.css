@@ -230,9 +230,66 @@ li:last-child {
   font-weight: bold;
 }
 
-.close:hover {
-  text-decoration: none;
+.close,
+.arrow {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: inherit;
   cursor: pointer;
+  z-index: 1;
+}
+
+.close {
+  line-height: 1;
+}
+
+.arrow {
+  position: absolute;
+  top: 50%;
+  width: 9vh;
+  height: 14vh;
+  transform: translateY(-50%);
+}
+
+.prev {
+  left: 3vh;
+}
+
+.next {
+  right: 3vh;
+}
+
+.arrow svg {
+  display: block;
+  height: 6vh;
+  margin: auto;
+  fill: none;
+  stroke: #f4ede5;
+  stroke-width: 3;
+}
+
+.close:hover,
+.arrow:hover {
+  opacity: 0.7;
+}
+
+@media (max-width: 864px) {
+  .arrow {
+    width: 14vw;
+  }
+
+  .prev {
+    left: 1vw;
+  }
+
+  .next {
+    right: 1vw;
+  }
+
+  .arrow svg {
+    height: 9vw;
+  }
 }
 
 .loader-wrapper {
