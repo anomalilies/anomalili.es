@@ -211,7 +211,8 @@ button:focus-visible {
 
 #loading svg {
   display: block;
-  width: min(80vw, max(280px, 40.5vw));
+  /* The frame is bigger than the letters, as Safari crops them if they bounce out of it */
+  width: calc(min(80vw, max(280px, 40.5vw)) * 604 / 584);
   overflow: visible;
   fill: #fff;
 }
