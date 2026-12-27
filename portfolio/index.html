@@ -46,7 +46,7 @@
         <li style="--w:1894;--h:2576;--n:4;--sum:3.5372"><button aria-label="Open image: No, Stop illustrated frames"><img src="images/10-small.webp?v=26fb43" srcset="images/10-small.webp?v=26fb43 1200w, images/10.jpg?v=26fb43 1894w" sizes="(max-width: 600px) 90vw, (max-width: 864px) 33vw, 23vw" data-full="images/10.jpg?v=26fb43" alt="" /></button></li>
         <li style="--w:2000;--h:2361;--n:4;--sum:3.5372"><button aria-label="Open image: Goldfish illustrations"><img src="images/13-small.webp?v=789d69" srcset="images/13-small.webp?v=789d69 1200w, images/13.webp?v=789d69 2000w" sizes="(max-width: 600px) 90vw, (max-width: 864px) 38vw, 26vw" data-full="images/13.webp?v=789d69" alt="" /></button></li>
         <li style="--w:1000;--h:800;--n:4;--sum:3.5372"><button aria-label="Open image: Fitchburg Public Library campaign logo"><img src="images/12.webp?v=1ff874" data-full="images/12.webp?v=1ff874" alt="" /></button></li>
-        <li style="--w:3456;--h:1752;--n:1;--sum:1.9726"><button aria-label="Open image: J-fashion dress-up game"><img src="images/15-small.webp?v=7e3e40" srcset="images/15-small.webp?v=7e3e40 1200w, images/15.webp?v=7e3e40 3456w" sizes="(max-width: 600px) 90vw, (max-width: 864px) 89vw, 61vw" data-full="images/15.webp?v=7e3e40" alt="" /></button></li>
+        <li style="--w:3456;--h:1752;--n:1;--sum:1.9726"><button aria-label="Play: J-fashion dress-up game"><img src="images/15-small.webp?v=7e3e40" srcset="images/15-small.webp?v=7e3e40 1200w, images/15.webp?v=7e3e40 3456w" sizes="(max-width: 600px) 90vw, (max-width: 864px) 89vw, 61vw" data-full="images/15.webp?v=7e3e40" data-link="/dress-up/" alt="" /></button></li>
       </ul>
     </main>
 
@@ -89,7 +89,8 @@
 
       Array.from(images).forEach(function (img, i) {
         img.parentElement.onclick = function () {
-          if (phone.matches) window.open(img.dataset.full);
+          if (img.dataset.link) window.open(img.dataset.link); // the dress-up game opens itself
+          else if (phone.matches) window.open(img.dataset.full);
           else show(i);
         };
       });
@@ -99,7 +100,7 @@
         if (e.target.closest(".close")) return closeViewer();
         if (e.target.closest(".prev")) return show(current - 1);
         if (e.target.closest(".next")) return show(current + 1);
-        if (e.target === modalImg) return window.open(modalImg.src);
+        if (e.target === modalImg) return window.open(images[current].dataset.link || modalImg.src);
         var box = modalImg.getBoundingClientRect();
         // The top strip does nothing, so just missing the x doesn't change the image
         var beside = e.clientY > window.innerHeight * 0.11;
