@@ -89,6 +89,15 @@ main {
   aspect-ratio: var(--ratio);
 }
 
+/* Desktop: the rows are set in the HTML. --n is how many images share the row,
+   --sum is their ratios added up. */
+@media (min-width: 865px) {
+  #gallery li {
+    flex: none;
+    width: calc((99.99% - (var(--n) - 1) * var(--gap)) * var(--ratio) / var(--sum));
+  }
+}
+
 #gallery button {
   display: block;
   width: 100%;
