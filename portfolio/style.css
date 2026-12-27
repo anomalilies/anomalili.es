@@ -95,7 +95,6 @@ main {
   height: 100%;
   border-radius: 12px;
   overflow: hidden;
-  background: #fff;
   transition: opacity 0.3s;
 }
 
@@ -220,6 +219,7 @@ button:focus-visible {
 
 .modal-content {
   display: block;
+  background: #cdd2e0; /* the page colour, behind see-through images */
   max-height: 62.5%;
   max-width: 62.5%;
   object-fit: contain;
