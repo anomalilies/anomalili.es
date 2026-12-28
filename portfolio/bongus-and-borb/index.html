@@ -156,7 +156,7 @@ footer{background:var(--ink);padding:36px 20px}footer svg{display:block;width:15
     <h2>Then it moved to Discord</h2>
     <p>I made a Discord bot called Nira in 2020. I've since built the dress-up game into her, so people can make their own character without leaving their server.</p>
   </div>
-  <div class="trio"><img src="img/trio1.webp" width="740" height="888" alt=""><img src="img/trio3.webp" width="740" height="888" alt=""><img src="img/trio2.webp" width="740" height="888" alt=""></div>
+  <div class="trio"><div class="who" role="img" aria-label="A character made in the game"><img src="img/trio1.webp" alt=""></div><div class="who" role="img" aria-label="A character made in the game"><img src="img/trio3.webp" alt=""></div><div class="who" role="img" aria-label="A character made in the game"><img src="img/trio2.webp" alt=""></div></div>
 </div></section>
 
 <section class="next"><div class="in">
@@ -318,6 +318,11 @@ footer{background:var(--ink);padding:36px 20px}footer svg{display:block;width:15
         f.append(picture(svg, n, box), name);
         return f;
       });
+      // the three by the Discord text: a different set on each visit, none of them the one above
+      if (opening) {
+        const others = people.map((_, i) => i).filter(i => i !== next);
+        document.querySelectorAll('.trio .who').forEach(box => swaps.push([box, stack(people[others.splice(Math.floor(Math.random() * others.length), 1)[0]].base)]));
+      }
       // swap everything at once, when it's all ready to show
       await Promise.all([document.querySelector('.slip .logo'), ...swaps.flatMap(([, imgs]) => imgs), ...parts.map(f => f.firstChild)].map(i => i.decode().catch(() => {})));
       at = next;
