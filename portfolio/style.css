@@ -156,8 +156,8 @@ video::-webkit-media-controls-start-playback-button {
   width: clamp(34px, 2.6vw, 54px);
   aspect-ratio: 1;
   border-radius: 50%;
-  background: #414759 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7.5 16.5l9-9M9 7.5h7.5V15'/%3E%3C/svg%3E") center / 68% no-repeat;
-  box-shadow: 0 0 0 2px #fff;
+  background: rgba(255, 255, 255, 0.82) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23414759' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7.5 16.5l9-9M9 7.5h7.5V15'/%3E%3C/svg%3E") center / 68% no-repeat;
+  box-shadow: 0 1px 8px rgba(35, 40, 60, 0.28);
 }
 
 @media (hover: hover) {
