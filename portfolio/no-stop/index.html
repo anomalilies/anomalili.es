@@ -49,7 +49,7 @@ dl{display:grid;gap:18px}dt{font-weight:800}
 .move video{display:block;width:100%;max-height:92vh;object-fit:cover}
 .move .cap{padding:clamp(28px,4vw,48px) max(5vw,20px) clamp(48px,7vw,104px)}
 .cap .in{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:24px}
-.sw{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));height:clamp(90px,13vw,170px);margin-bottom:clamp(36px,5vw,72px)}
+.sw{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));height:clamp(90px,13vw,170px);margin:0 calc(-1*max(5vw,20px)) clamp(48px,7vw,104px)}
 .end .b{margin-top:28px}
 footer{background:var(--ink);padding:36px 20px}footer svg{display:block;width:150px;margin:auto}footer path{fill:#fff}
 @media(max-width:800px){.two,header .two{grid-template-columns:minmax(0,1fr)}.screen{margin-left:calc(-1*max(5vw,20px));margin-right:calc(-1*max(5vw,20px))}}
@@ -93,8 +93,7 @@ footer{background:var(--ink);padding:36px 20px}footer svg{display:block;width:15
   <div class="cap"><div class="in"><div><h2>Bringing it to life</h2><p>The carriage rocks as the train moves along, and she rocks with it.</p></div><button type="button" class="b" id="play">Pause</button></div></div>
 </section>
 
-<section class="end"><div class="in">
-  <div class="sw" role="img" aria-label="The palette: red, orange, cream, purple and near-black"><i style="background:#C93F2D"></i><i style="background:#DF7046"></i><i style="background:#E3B389"></i><i style="background:#5E5468"></i><i style="background:#1D1410"></i></div>
+<section class="end"><div class="sw" role="img" aria-label="The palette: red, orange, cream, purple and near-black"><i style="background:#C93F2D"></i><i style="background:#DF7046"></i><i style="background:#E3B389"></i><i style="background:#5E5468"></i><i style="background:#1D1410"></i></div><div class="in">
   <div class="two">
   <div>
     <h2>One palette all the way through</h2>
