@@ -115,6 +115,22 @@ main {
   object-fit: cover;
 }
 
+/* Animated drawings */
+#gallery svg,
+#myDrawing svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.paused * {
+  animation-play-state: paused !important;
+}
+
+[hidden] {
+  display: none !important;
+}
+
 /* The goldfish go right to the edge of their image, so give them some room */
 #gallery img[data-full*="/13."] {
   padding: 5%;
