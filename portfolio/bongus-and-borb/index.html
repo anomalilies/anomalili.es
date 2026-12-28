@@ -125,20 +125,20 @@ dl{display:grid;gap:18px;align-content:start}dt{font-weight:800}
 <style>
 .flow{background:var(--pink)}
 /* column widths match each picture's shape, so all three come out the same height */
-.fg{display:grid;grid-template-columns:minmax(0,1.588fr) minmax(0,.667fr) minmax(0,.8fr);gap:24px clamp(16px,2.4vw,32px);align-items:start;margin-top:clamp(28px,4vw,48px)}
+.fg{display:grid;grid-template-columns:minmax(0,1.588fr) minmax(0,.667fr) minmax(0,.583fr);gap:24px clamp(16px,2.4vw,32px);align-items:start;margin-top:clamp(28px,4vw,48px)}
 .fg figure{margin:0;display:flex;flex-direction:column;gap:12px;font-weight:800;line-height:1.35}
 .shot{background:var(--pale);border-radius:16px;overflow:hidden}
-.flask{position:relative;aspect-ratio:4/5;border-radius:16px;background:#dfe3e4;overflow:hidden}.flask canvas{position:absolute;left:-18.57%;top:-56.3%;width:137.1%;height:auto;cursor:grab;touch-action:pan-y}.flask canvas:active{cursor:grabbing}
+.flask{position:relative;aspect-ratio:1130/1938;border-radius:16px;background:#dfe3e4;overflow:hidden}.flask canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:pan-y}.flask canvas:active{cursor:grabbing}
 .screen{position:relative}.screen .who{position:absolute;left:8.5%;top:7.27%;width:32.73%}
 .slip{aspect-ratio:2/3;border-radius:16px;background:#fff;overflow:hidden}.slip>div{padding:4.5% 4% 0}.slip .logo{width:25.6%;margin:2% auto 0}
-@media(max-width:700px){.fg{grid-template-columns:minmax(0,.667fr) minmax(0,.8fr)}.fg figure:first-child{grid-column:1/-1}}
+@media(max-width:700px){.fg{grid-template-columns:minmax(0,.667fr) minmax(0,.583fr)}.fg figure:first-child{grid-column:1/-1}}
 </style>
 <section class="flow"><div class="in">
   <h2>From screen to sticker</h2>
   <div class="fg">
     <figure><div class="shot"><div class="screen"><img src="img/game.webp" width="1953" height="1230" alt="The game, with your character on the left and pieces to choose on the right"><div class="who" id="built"><img src="img/c06.webp" alt=""></div></div></div>Build your character</figure>
     <figure><div class="slip"><div><div class="who" id="print" role="img" aria-label="The finished design, ready to print"><img src="img/c06.webp" alt=""></div><img class="logo" src="img/logo.svg" alt="bongus and borb! by anomalilies"></div></div>Print it</figure>
-    <figure class="last"><div class="flask"><canvas id="bottle" width="900" height="1544" role="img" aria-label="Your sticker on a water bottle. Drag to turn the bottle"></canvas></div>Stick it anywhere</figure>
+    <figure class="last"><div class="flask"><canvas id="bottle" width="600" height="1029" role="img" aria-label="Your sticker on a water bottle. Drag to turn the bottle"></canvas></div>Stick it anywhere</figure>
   </div>
 </div></section>
 
