@@ -36,7 +36,7 @@ header{background:var(--ink);color:#fff;overflow:clip}
 .fan img:nth-child(1){left:0;top:0;transform:rotate(-7deg)}.fan img:nth-child(2){right:0;top:21%;transform:rotate(5deg)}.fan img:nth-child(3){left:6%;bottom:0;transform:rotate(-2deg)}
 dl{display:grid;gap:18px}dt{font-weight:800}
 .game{background:var(--tray)}
-.play{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(20px,3vw,40px);margin-top:clamp(28px,4vw,48px);align-items:stretch}
+.play{scroll-margin-top:20px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(20px,3vw,40px);margin-top:clamp(28px,4vw,48px);align-items:stretch}
 .dev{position:relative;display:grid;place-items:center;min-height:400px;padding:24px;background:#fff;border-radius:16px;overflow:hidden}
 .dev img{position:relative;height:330px;width:auto;max-width:none}
 .band{position:absolute;left:0;right:0;top:50%;height:112px;margin-top:-56px;background:var(--c);border:solid var(--ink);border-width:2px 0;transform:scaleX(0);transform-origin:0 50%;transition:transform .45s cubic-bezier(.2,.9,.3,1)}
@@ -65,8 +65,9 @@ figure{margin:0;font-weight:800;line-height:1.35}figure img{width:100%;border-ra
 .next{background:var(--tray)}.next img{width:100%;border-radius:12px}
 .next .b{margin-top:28px}
 footer{background:var(--ink);padding:36px 20px}footer svg{display:block;width:150px;margin:auto}footer path{fill:#fff}
-@media(max-width:860px){.bar{order:0}.play{grid-template-columns:minmax(0,1fr)}.dev{min-height:290px}.dev img{height:240px}}
-@media(max-width:700px){.two,.sides,.kit{grid-template-columns:minmax(0,1fr)}.tray{grid-template-columns:repeat(4,minmax(0,1fr))}.cable{font-size:13px}.bar .b{width:100%;justify-content:center}}
+/* on phones the message sits above the cables and the button below them */
+@media(max-width:860px){.bar{display:contents}#go{order:1;justify-self:start}.play{grid-template-columns:minmax(0,1fr)}.dev{min-height:290px}.dev img{height:240px}}
+@media(max-width:700px){.two,.sides,.kit{grid-template-columns:minmax(0,1fr)}.tray{grid-template-columns:repeat(4,minmax(0,1fr))}.cable{font-size:13px}#go{width:100%;justify-content:center}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -180,6 +181,8 @@ footer{background:var(--ink);padding:36px 20px}footer svg{display:block;width:15
     tied = !tied; round = tied ? 1 : 0; game.classList.toggle('tied', tied);
     go.textContent = 'Add the coloured ties'; go.hidden = tied;
     deal();
+    // on phones the button is below the cables, so go back up to the new device
+    if (matchMedia('(max-width: 860px)').matches) document.querySelector('.play').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   });
   ROUNDS.forEach(r => { new Image().src = `img/d-${r[0]}.webp`; });
   deal();
