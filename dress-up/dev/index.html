@@ -835,7 +835,10 @@ const noHeadLine = () => worn.backHair !== undefined && worn.fringe !== undefine
 // The same faces with their outline only from the temples down.
 const OPEN_FACE = Object.fromEntries([0, 3].map(i => [i, uri(ART.face[i].replace(/<path class="cls-1" d="([^"]+)"\/>/,
   '<clipPath id="low"><rect y="68.47" width="150" height="112"/></clipPath>' +
-  '<path class="cls-1" style="stroke:none" d="$1"/><path class="cls-1" style="fill:none" clip-path="url(#low)" d="$1"/>'))]));
+  // the skin's dots stop just short of the top edge, so they don't peek out past a white fringe
+  '<clipPath id="skin"><rect y="68.47" width="150" height="112"/><ellipse cx="74.81" cy="68.47" rx="42" ry="38.5"/></clipPath>' +
+  '<path class="cls-1" style="stroke:none" clip-path="url(#skin)" d="$1"/>' +
+  '<path class="cls-1" style="fill:none" clip-path="url(#low)" d="$1"/>'))]));
 
 // The loose socks (every colour) go over the shoes; other socks go under.
 const overShoes = i => i % 4 === 1;
