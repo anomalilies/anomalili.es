@@ -50,7 +50,7 @@
         <li style="--w:2000;--h:890;--n:2;--sum:3.4972"><button aria-label="Open image: Goldfish illustrations"><img src="images/13-small.webp?v=97991a" srcset="images/13-small.webp?v=97991a 1200w, images/13.webp?v=97991a 1992w" sizes="(max-width: 600px) 90vw, (max-width: 864px) 94vw, 71vw" decoding="sync" data-full="images/13.webp?v=97991a" alt="" /></button></li>
         <li style="--w:1000;--h:800;--n:2;--sum:3.4972"><button aria-label="Open image: Fitchburg Public Library campaign logo"><img src="images/12.webp?v=1ff874" decoding="sync" data-full="images/12.webp?v=1ff874" alt="" /></button></li>
         <li style="--w:1787;--h:2526;--n:2;--sum:1.9033"><button aria-label="Open image: アンビバレント illustrated poster"><img src="images/19-small.webp?v=5a1c2d" srcset="images/19-small.webp?v=5a1c2d 1200w, images/19.webp?v=5a1c2d 1787w" sizes="(max-width: 600px) 90vw, (max-width: 864px) 32vw, 22vw" decoding="sync" data-full="images/19.webp?v=5a1c2d" alt="" /></button></li>
-        <li style="--w:1221;--h:1021;--n:2;--sum:1.9033"><button aria-label="Open image: bongus & borb! branding"><img src="images/17.webp?v=747585" decoding="sync" data-full="images/17.webp?v=747585" alt="" /></button></li>
+        <li style="--w:1221;--h:1021;--n:2;--sum:1.9033"><button aria-label="Open project: Bongus & Borb! dress-up"><img src="images/17.webp?v=747585" decoding="sync" data-full="images/17.webp?v=747585" data-link="/portfolio/bongus-and-borb/" alt="" /></button></li>
         <li style="--w:3456;--h:1752;--n:1;--sum:1.9726"><button aria-label="Play: J-fashion dress-up game"><img src="images/15-small.webp?v=7e3e40" srcset="images/15-small.webp?v=7e3e40 1200w, images/15.webp?v=7e3e40 3456w" sizes="(max-width: 600px) 90vw, (max-width: 864px) 89vw, 61vw" decoding="sync" data-full="images/15.webp?v=7e3e40" data-link="/dress-up/" alt="" /></button></li>
       </ul>
     </main>
@@ -206,7 +206,7 @@
 
       Array.from(images).forEach(function (img, i) {
         img.parentElement.onclick = function () {
-          if (img.dataset.link) window.open(img.dataset.link); // the dress-up game opens itself
+          if (img.dataset.link) window.open(img.dataset.link); // the dress-up game and project pages open themselves
           else if (phone.matches) window.open(img.dataset.full);
           else show(i);
         };
