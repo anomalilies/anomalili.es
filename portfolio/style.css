@@ -197,12 +197,14 @@ video::-webkit-media-controls-start-playback-button {
   object-fit: contain;
 }
 
-/* An arrow on the pieces that open their own project page */
-#gallery button[aria-label^="Open project"] {
+/* An arrow on the pieces that open their own project page. The dress-up game (p15) only has one on the Creative tab */
+#gallery button[aria-label^="Open project"],
+#gallery.creative #p15 button {
   position: relative;
 }
 
-#gallery button[aria-label^="Open project"]::after {
+#gallery button[aria-label^="Open project"]::after,
+#gallery.creative #p15 button::after {
   content: "";
   position: absolute;
   top: clamp(10px, 0.9vw, 20px);
