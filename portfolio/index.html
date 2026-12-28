@@ -177,7 +177,7 @@
       var modalDrawing = document.getElementById("myDrawing");
       var captionText = document.getElementById("caption");
       var current = 0;
-      // Phones, upright or sideways, open the image in a new tab instead of the viewer
+      // Phones, upright or sideways, open the image itself instead of the viewer, in the same tab
       var phone = window.matchMedia("(max-width: 600px), (max-height: 500px) and (pointer: coarse)");
 
       // Shows an image in the viewer. Goes back to the first after the last, and the other way round
@@ -212,7 +212,7 @@
         img.parentElement.onclick = function () {
           // The dress-up game and project pages open themselves. On a phone they take over this tab, so going back returns here
           if (img.dataset.link) phone.matches ? (location.href = img.dataset.link) : window.open(img.dataset.link);
-          else if (phone.matches) window.open(img.dataset.full);
+          else if (phone.matches) location.href = img.dataset.full;
           else show(i);
         };
       });
