@@ -292,8 +292,9 @@ button:focus-visible {
   display: none;
 }
 
-.modal-content,
-#caption {
+/* Only as the viewer opens, not on the way from one image to the next */
+.opening .modal-content,
+.opening #caption {
   animation: zoom 0.6s;
 }
 
@@ -371,8 +372,8 @@ button:focus-visible {
 
 @media (prefers-reduced-motion: reduce) {
   #loading.go path,
-  .modal-content,
-  #caption {
+  .opening .modal-content,
+  .opening #caption {
     animation: none;
   }
 }
