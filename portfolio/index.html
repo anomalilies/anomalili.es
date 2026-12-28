@@ -16,7 +16,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Raleway:wght@500&display=swap" media="print" onload="this.media='all'" />
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Raleway:wght@500&display=swap" /></noscript>
-    <link rel="stylesheet" href="./style.css?v=14" />
+    <link rel="stylesheet" href="./style.css?v=15" />
     <noscript><style>#loading{display:none}header,main{opacity:1!important;pointer-events:auto!important}</style></noscript>
   </head>
   <body>
@@ -35,8 +35,9 @@
       <ul id="gallery">
         <li style="--w:1221;--h:1021;--n:2;--sum:3.2959"><button aria-label="Open image: bongus & borb! branding"><img src="images/17.webp?v=747585" decoding="sync" data-full="images/17.webp?v=747585" alt="" /></button></li>
         <li style="--w:1680;--h:800;--n:2;--sum:3.2959"><button aria-label="Open image: Tidepool 10 animation"><img src="images/16.svg?v=0cfd36" decoding="sync" data-full="images/16.svg?v=0cfd36" alt="" /></button></li>
-        <li style="--w:5508;--h:2376;--n:2;--sum:3.8632"><button aria-label="Open image: TIDE program planning guide"><img src="images/01-small.webp?v=7045eb" srcset="images/01-small.webp?v=7045eb 1200w, images/01.webp?v=7045eb 5508w" sizes="(max-width: 600px) 90vw, (max-width: 864px) 94vw, 71vw" decoding="sync" data-full="images/01.webp?v=7045eb" alt="" /></button></li>
-        <li style="--w:8000;--h:5178;--n:2;--sum:3.8632"><button aria-label="Open image: Getting started with Tidepool Loop guide"><img src="images/02-small.webp?v=b80d7d" srcset="images/02-small.webp?v=b80d7d 1200w, images/02.webp?v=b80d7d 8000w" sizes="(max-width: 600px) 90vw, (max-width: 864px) 70vw, 48vw" decoding="sync" data-full="images/02.webp?v=b80d7d" alt="" /></button></li>
+        <li style="--w:5508;--h:2376;--n:1;--sum:2.3182"><button aria-label="Open image: TIDE program planning guide"><img src="images/01-small.webp?v=7045eb" srcset="images/01-small.webp?v=7045eb 1200w, images/01.webp?v=7045eb 5508w" sizes="(max-width: 600px) 90vw, (max-width: 864px) 94vw, 71vw" decoding="sync" data-full="images/01.webp?v=7045eb" alt="" /></button></li>
+        <li style="--w:1080;--h:1080;--n:2;--sum:2.545"><button aria-label="Open image: TIDE before and after animation"><img src="images/18.webp?v=5d997e" decoding="sync" data-full="images/18.mp4?v=5d997e" alt="" /></button></li>
+        <li style="--w:8000;--h:5178;--n:2;--sum:2.545"><button aria-label="Open image: Getting started with Tidepool Loop guide"><img src="images/02-small.webp?v=b80d7d" srcset="images/02-small.webp?v=b80d7d 1200w, images/02.webp?v=b80d7d 8000w" sizes="(max-width: 600px) 90vw, (max-width: 864px) 70vw, 48vw" decoding="sync" data-full="images/02.webp?v=b80d7d" alt="" /></button></li>
         <li style="--w:7200;--h:7200;--n:3;--sum:2.872"><button aria-label="Open image: Making sense of your data booklet"><img src="images/04-small.webp?v=fdb700" srcset="images/04-small.webp?v=fdb700 1200w, images/04.webp?v=fdb700 7200w" sizes="(max-width: 600px) 90vw, (max-width: 864px) 45vw, 31vw" decoding="sync" data-full="images/04.webp?v=fdb700" alt="" /></button></li>
         <li style="--w:3320;--h:6680;--n:3;--sum:2.872"><button aria-label="Open image: Tidepool Wrapped 2024 social posts"><img src="images/05-small.webp?v=98fc9f" srcset="images/05-small.webp?v=98fc9f 1200w, images/05.webp?v=98fc9f 3320w" sizes="(max-width: 600px) 90vw, (max-width: 864px) 22vw, 15vw" decoding="sync" data-full="images/05.webp?v=98fc9f" alt="" /></button></li>
         <li style="--w:8000;--h:5818;--n:3;--sum:2.872"><button aria-label="Open image: Tidepool+ illustrated storyboards"><img src="images/07-small.webp?v=c822df" srcset="images/07-small.webp?v=c822df 1200w, images/07.webp?v=c822df 8000w" sizes="(max-width: 600px) 90vw, (max-width: 864px) 62vw, 43vw" decoding="sync" data-full="images/07.webp?v=c822df" alt="" /></button></li>
@@ -105,6 +106,50 @@
             .catch(function () {});
         })
       );
+      // Videos are silent and loop. Until one plays (or if a phone won't let it), its first frame shows
+      document.querySelectorAll('#gallery img[data-full*=".mp4"]').forEach(function (img) {
+        var video = document.createElement("video");
+        video.muted = video.loop = video.playsInline = true;
+        video.setAttribute("muted", "");
+        video.setAttribute("playsinline", "");
+        video.setAttribute("aria-hidden", "true");
+        video.preload = "auto";
+        video.poster = img.src;
+        video.src = img.dataset.full;
+        video.onerror = function () {
+          img.hidden = false;
+          video.remove();
+        };
+        img.after(video);
+        img.hidden = true;
+      });
+
+      // Animated drawings and videos only play while they're on screen
+      function play(moving) {
+        if (moving.nodeName === "VIDEO") {
+          var started = moving.play();
+          if (started) started.catch(function () {});
+        } else moving.classList.remove("paused");
+      }
+      function pause(moving) {
+        if (moving.nodeName === "VIDEO") moving.pause();
+        else moving.classList.add("paused");
+      }
+      var watcher = new IntersectionObserver(function (seen) {
+        seen.forEach(function (entry) {
+          (entry.isIntersecting ? play : pause)(entry.target);
+        });
+      });
+      function startGallery() {
+        document.querySelectorAll("#gallery svg, #gallery video").forEach(function (moving) {
+          watcher.observe(moving);
+        });
+      }
+      function stopGallery() {
+        watcher.disconnect();
+        document.querySelectorAll("#gallery svg, #gallery video").forEach(pause);
+      }
+
       window.addEventListener("load", function () {
         // Downloaded isn't the same as drawn: phones unpack images afterwards, so wait for that too
         var ready = Array.from(document.querySelectorAll("#gallery img")).map(function (img) {
@@ -117,9 +162,7 @@
           bounced,
         ]).then(function () {
           loading.classList.add("done");
-          document.querySelectorAll("#gallery svg").forEach(function (svg) {
-            svg.classList.remove("paused");
-          });
+          startGallery();
         });
       });
 
@@ -135,30 +178,27 @@
       // Shows an image in the viewer. Goes back to the first after the last, and the other way round
       function show(i) {
         current = (i + images.length) % images.length;
-        // An animated drawing plays from the start, in its own box. The one behind it stops meanwhile
-        stopDrawing();
-        var svg = images[current].parentElement.querySelector("svg");
-        modalImg.hidden = !!svg;
-        modalDrawing.hidden = !svg;
-        if (svg) {
+        // Anything that moves plays from the start, in its own box. The ones behind it stop meanwhile
+        modalDrawing.replaceChildren();
+        stopGallery();
+        var moving = images[current].parentElement.querySelector("svg, video");
+        modalImg.hidden = !!moving;
+        modalDrawing.hidden = !moving;
+        if (moving) {
           var li = images[current].closest("li").style;
           var ratio = li.getPropertyValue("--w") / li.getPropertyValue("--h");
           modalDrawing.style.width = "calc(92vh * " + ratio + ")";
-          modalDrawing.append(svg.cloneNode(true));
-          modalDrawing.firstChild.classList.remove("paused");
-          svg.classList.add("paused");
+          var copy = moving.cloneNode(true);
+          if (copy.nodeName === "VIDEO") copy.muted = true;
+          modalDrawing.append(copy);
+          play(copy);
         } else modalImg.src = images[current].dataset.full;
         captionText.textContent = images[current].dataset.caption || "";
         modal.style.display = "flex";
       }
-      function stopDrawing() {
-        modalDrawing.replaceChildren();
-        document.querySelectorAll("#gallery svg").forEach(function (svg) {
-          svg.classList.remove("paused");
-        });
-      }
       function closeViewer() {
-        stopDrawing();
+        modalDrawing.replaceChildren();
+        startGallery();
         modal.style.display = "none";
       }
 

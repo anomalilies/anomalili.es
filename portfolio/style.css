@@ -115,12 +115,18 @@ main {
   object-fit: cover;
 }
 
-/* Animated drawings */
+/* Animated drawings and videos */
 #gallery svg,
-#myDrawing svg {
+#gallery video,
+#myDrawing svg,
+#myDrawing video {
   display: block;
   width: 100%;
   height: 100%;
+}
+
+video::-webkit-media-controls-start-playback-button {
+  display: none !important;
 }
 
 .paused * {
