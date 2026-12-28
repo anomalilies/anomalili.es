@@ -53,11 +53,9 @@ dl{display:grid;gap:18px}dt{font-weight:800}
 #pages li{position:relative;transition:opacity .3s,transform .3s}#pages img{width:100%;border-radius:10px;border:1px solid rgba(255,255,255,.4)}#pages a{display:block;border-radius:10px}
 #pages b{position:absolute;left:-10px;top:-12px;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#fff;color:var(--ink);border:3px solid var(--ink);font-size:20px;transform:scale(0);transition:transform .25s}
 #pages.on li{opacity:.25}#pages.on li.go{opacity:1}#pages.on .go b{transform:none}
-.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2.4vw,28px);margin-top:clamp(28px,4vw,48px)}
-figure{margin:0;font-weight:800;line-height:1.35}.three div{display:grid;place-items:center;aspect-ratio:4/3;margin-bottom:12px;border-radius:16px;overflow:hidden;background:var(--c);padding:6%}
 .from{background:var(--pale)}.act{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}.from img{width:min(100%,460px);margin:auto}
 footer{background:var(--ink);padding:36px 20px}footer svg{display:block;width:150px;margin:auto}footer path{fill:#fff}
-@media(max-width:700px){.two,.three{grid-template-columns:minmax(0,1fr)}#pages{grid-template-columns:repeat(2,minmax(0,1fr))}#stage{height:84vw}.dex{--x:16%;--y:27%;--w:31%}.claim{--x:50%;--y:26%;--w:31%}.phone{--x:84%;--y:27%;--w:31%}.dexcard{--x:25%;--y:80%;--w:47%}.abbott{--x:75%;--y:80%;--w:47%}#one{width:92%}#pages b{width:36px;height:36px;font-size:17px;left:-8px}}
+@media(max-width:700px){.two{grid-template-columns:minmax(0,1fr)}#pages{grid-template-columns:repeat(2,minmax(0,1fr))}#stage{height:84vw}.dex{--x:16%;--y:27%;--w:31%}.claim{--x:50%;--y:26%;--w:31%}.phone{--x:84%;--y:27%;--w:31%}.dexcard{--x:25%;--y:80%;--w:47%}.abbott{--x:75%;--y:80%;--w:47%}#one{width:92%}#pages b{width:36px;height:36px;font-size:17px;left:-8px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -74,7 +72,7 @@ footer{background:var(--ink);padding:36px 20px}footer svg{display:block;width:15
   <div>
     <h2>Taking some work off clinics</h2>
     <p>Uploading data from every patient's device is a lot for a clinic to take on. This booklet teaches patients how to do it themselves.</p>
-    <p>The information was spread across five separate pieces, so I combined them into one.</p>
+    <p>The information was previously spread across five separate pieces, so I combined them into one.</p>
   </div>
   <dl>
     <div><dt>What I did</dt><dd>Design and layout</dd></div>
@@ -92,16 +90,10 @@ footer{background:var(--ink);padding:36px 20px}footer svg{display:block;width:15
 
 <section class="routes"><div class="in">
   <h2>Only follow the pages you need</h2>
-  <p>People connect in different ways, so the first steps send them to the right page. Which one are you?</p>
+  <p>People learn in different ways, so the first steps send them to the correct page. Which one are you?</p>
   <div class="chips" role="group" aria-label="Choose a situation"><button type="button" class="chip" data-go="start,connect" aria-pressed="false">I use a Dexcom or FreeStyle Libre</button><button type="button" class="chip" data-go="start,upload" aria-pressed="false">I have a different device</button><button type="button" class="chip" data-go="trouble" aria-pressed="false">I can't log in</button></div>
   <p class="say" id="say" aria-live="polite">Pick one to see your pages.</p>
   <ol id="pages"><li data-page="cover"><a href="img/cover.webp" target="_blank" rel="noopener"><img src="img/cover.webp" width="1500" height="1000" alt="Cover" loading="lazy"></a><b></b></li><li data-page="start"><a href="img/start.webp" target="_blank" rel="noopener"><img src="img/start.webp" width="1500" height="1000" alt="Start here" loading="lazy"></a><b></b></li><li data-page="welcome"><a href="img/welcome.webp" target="_blank" rel="noopener"><img src="img/welcome.webp" width="1500" height="1000" alt="Welcome" loading="lazy"></a><b></b></li><li data-page="connect"><a href="img/connect.webp" target="_blank" rel="noopener"><img src="img/connect.webp" width="1500" height="1000" alt="Connect your device account" loading="lazy"></a><b></b></li><li data-page="trouble"><a href="img/trouble.webp" target="_blank" rel="noopener"><img src="img/trouble.webp" width="1500" height="1000" alt="Trouble getting connected?" loading="lazy"></a><b></b></li><li data-page="upload"><a href="img/upload.webp" target="_blank" rel="noopener"><img src="img/upload.webp" width="1500" height="1000" alt="Upload from a computer" loading="lazy"></a><b></b></li></ol>
-</div></section>
-
-<section><div class="in">
-  <h2>Made to be easy to follow</h2>
-  <p>The steps are numbered, the important words are in bold, and pictures show people what they'll see on their screen.</p>
-  <div class="three"><figure><div style="--c:#231d45"><img src="img/d-steps.webp" alt="Numbered steps from the Start here page" loading="lazy"></div>Numbered steps</figure><figure><div style="--c:#e8eefb"><img src="img/d-screens.webp" alt="A drawing of a phone showing which button to tap" loading="lazy"></div>What to look for on screen</figure><figure><div style="--c:#f8f8f8"><img src="img/d-help.webp" alt="Answers for people who forgot their password or whose birthdate isn't accepted" loading="lazy"></div>Help for common problems</figure></div>
 </div></section>
 
 <section class="from"><div class="in two">
