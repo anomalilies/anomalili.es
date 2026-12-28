@@ -69,6 +69,9 @@
       // The loading screen stays up until every image and the font are ready to show,
       // and always long enough for every letter to bounce once
       var MIN_LOADING = 1400; // milliseconds
+      // Coming back from a project page, everything's already downloaded, so there's no need to wait
+      var visit = performance.getEntriesByType("navigation")[0];
+      if (visit && visit.type === "back_forward") MIN_LOADING = 0;
       var loading = document.getElementById("loading");
       function wait(ms) {
         return new Promise(function (done) {
@@ -207,7 +210,8 @@
 
       Array.from(images).forEach(function (img, i) {
         img.parentElement.onclick = function () {
-          if (img.dataset.link) window.open(img.dataset.link); // the dress-up game and project pages open themselves
+          // The dress-up game and project pages open themselves. On a phone they take over this tab, so going back returns here
+          if (img.dataset.link) phone.matches ? (location.href = img.dataset.link) : window.open(img.dataset.link);
           else if (phone.matches) window.open(img.dataset.full);
           else show(i);
         };
