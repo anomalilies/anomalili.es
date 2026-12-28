@@ -174,14 +174,27 @@ footer{background:var(--ink);padding:36px 20px}footer svg{display:block;width:15
     found = true; b.classList.add('yes');
     const count = `${tries} ${tries > 1 ? 'tries' : 'try'}`;
     if (!tied) { first = tries; say.textContent = tries > 1 ? `That\u2019s the one! It took you ${count}.` : 'First try! That was lucky.'; }
-    else { say.textContent = tries > 1 ? `That\u2019s the one! It took you ${count}.` : first > 1 ? `First try! Without the ties it took you ${first}.` : 'First try!'; go.textContent = 'Start again'; go.hidden = false; }
+    else { say.textContent = tries > 1 ? `That\u2019s the one! It took you ${count}.` : first > 1 ? `First try! Without the ties it took you ${first}.` : 'First try!'; go.textContent = round ? 'Start again' : 'Try another device'; go.hidden = false; }
   }
+  // the button goes: ties onto these same cables, then a second device, then back to the start
   go.addEventListener('click', () => {
-    if (!tied && !found) first = 0; // skipped the first go
-    tied = !tied; round = tied ? 1 : 0; game.classList.toggle('tied', tied);
-    go.textContent = 'Add the coloured ties'; go.hidden = tied;
-    deal();
-    // on phones the button is below the cables, so go back up to the new device
+    if (!tied) {
+      const [, name, c] = ROUNDS[round], colour = CABLES[c][1].toLowerCase();
+      tied = true; game.classList.add('tied');
+      tray.querySelectorAll('.cable').forEach(b => {
+        b.setAttribute('aria-label', `Cable with a ${CABLES[b.dataset.c][1].toLowerCase()} tie`);
+        if (!found) { b.classList.remove('no'); b.removeAttribute('aria-disabled'); }
+      });
+      if (found) { say.textContent = `See? The ${colour} band matches the ${colour} tie.`; go.textContent = 'Try another device'; }
+      else { tries = first = 0; say.textContent = `The ${name} has a ${colour} band. Can you find its tie?`; go.hidden = true; }
+    } else {
+      const again = round === ROUNDS.length - 1;
+      round = again ? 0 : round + 1; tied = !again; game.classList.toggle('tied', tied);
+      go.textContent = 'Add the coloured ties'; go.hidden = tied;
+      if (again) first = 0;
+      deal();
+    }
+    // on phones the button is below the cables, so go back up to the device
     if (matchMedia('(max-width: 860px)').matches) document.querySelector('.play').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   });
   ROUNDS.forEach(r => { new Image().src = `img/d-${r[0]}.webp`; });
