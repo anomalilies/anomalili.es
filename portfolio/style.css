@@ -338,6 +338,24 @@ button:focus-visible {
   }
 }
 
+/* A sliver of white pinned to the top, where the header is across the top of the page:
+   Safari on iPhone colours the bar behind the clock to match it */
+#top {
+  display: none;
+}
+
+@media (max-width: 864px) {
+  #loading.done ~ #top {
+    display: block;
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 1;
+    height: 6px;
+    background: #fff;
+    pointer-events: none;
+  }
+}
+
 /* ---------- Image viewer ---------- */
 
 .modal {
