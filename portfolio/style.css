@@ -191,9 +191,8 @@ video::-webkit-media-controls-start-playback-button {
   display: none !important;
 }
 
-/* The library one-pagers and folder have see-through backgrounds */
-#p21 button,
-#p22 button {
+/* The library one-pagers are see-through between the pages */
+#p21 button {
   background: none;
 }
 
