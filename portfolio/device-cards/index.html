@@ -175,7 +175,7 @@ footer a{display:block;width:fit-content;margin:auto;color:inherit}footer a:focu
     found = true; b.classList.add('yes');
     const count = `${tries} ${tries > 1 ? 'tries' : 'try'}`;
     if (!tied) { first = tries; say.textContent = tries > 1 ? `That\u2019s the one! It took you ${count}.` : 'First try! That was lucky.'; }
-    else { say.textContent = tries > 1 ? `That\u2019s the one! It took you ${count}.` : first > 1 ? `First try! Without the ties it took you ${first}.` : 'First try!'; go.textContent = round ? 'Start again' : 'Try another device'; go.hidden = false; }
+    else { say.textContent = tries > 1 ? `That\u2019s the one! It took you ${count}.` : first > 1 ? `First try! Without the ties, it took you ${first}.` : 'First try!'; go.textContent = round ? 'Start again' : 'Try another device'; go.hidden = false; }
   }
   // the button goes: ties onto these same cables, then a second device, then back to the start
   go.addEventListener('click', () => {
