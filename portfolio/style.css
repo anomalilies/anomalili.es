@@ -191,6 +191,11 @@ video::-webkit-media-controls-start-playback-button {
   display: none !important;
 }
 
+/* The library one-pagers are see-through between the pages */
+#p21 button {
+  background: none;
+}
+
 /* The goldfish go right to the edge of their image, so give them some room */
 #gallery img[data-full*="/13."] {
   padding: 4%;
